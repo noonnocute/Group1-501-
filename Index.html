@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กีฬาสีโรงเรียนห้องสอนศึกษา</title>
+  
+  <!-- นำเข้า Tailwind CSS และ Google Fonts / Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    /* การตั้งค่าตัวแปรสีและธีมเบื้องต้น */
+    :root {
+      --on-error: #ffffff;
+      --surface-dim: #cfdaf2;
+      --on-primary: #ffffff;
+      --tertiary-fixed-dim: #ffb3af;
+      --tertiary-fixed: #ffdad7;
+      --surface-tint: #006d38;
+      --on-secondary-fixed: #001a41;
+      --primary-fixed: #6cfe9f;
+      --surface-bright: #f9f9ff;
+      --on-tertiary: #ffffff;
+      --secondary-fixed-dim: #adc7ff;
+      --on-secondary-fixed-variant: #004493;
+      --tertiary: #b12a30;
+      --surface: #f9f9ff;
+      --outline: #6c7b6d;
+      --on-tertiary-container: #880518;
+      --secondary: #0059bb;
+      --secondary-container: #0070ea;
+      --tertiary-container: #ff8e8a;
+      --surface-container-lowest: #ffffff;
+      --on-tertiary-fixed-variant: #8f0e1c;
+      --on-tertiary-fixed: #410005;
+      --surface-container-high: #dee8ff;
+      --error-container: #ffdad6;
+      --inverse-surface: #263143;
+      --error: #ba1a1a;
+      --on-surface: #111c2d;
+      --secondary-fixed: #d8e2ff;
+      --on-primary-fixed: #00210d;
+      --outline-variant: #bbcabb;
+      --on-primary-container: #004d25;
+      --inverse-primary: #4be085;
+      --surface-container-highest: #d8e3fb;
+      --inverse-on-surface: #ecf1ff;
+      --primary-container: #28c76f;
+      --on-primary-fixed-variant: #005229;
+      --on-secondary-container: #fefcff;
+      --on-surface-variant: #3d4a3e;
+      --on-background: #111c2d;
+      --surface-container: #e7eeff;
+      --on-secondary: #ffffff;
+      --on-error-container: #93000a;
+      --primary: #006d38;
+      --surface-variant: #d8e3fb;
+      --primary-fixed-dim: #4be085;
+      --background: #f9f9ff;
+      --surface-container-low: #f0f3ff;
+      
+      /* Spacing & Sizes */
+      --stack-md: 16px;
+      --margin-desktop: 40px;
+      --margin-mobile: 20px;
+      --gutter: 16px;
+      --stack-sm: 8px;
+      --stack-lg: 32px;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-background);
+      font-family: 'Lexend', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* คลาสพิเศษสำหรับการตกแต่งสไตล์ */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .font-headline-md {
+      font-family: 'Anton', sans-serif;
+    }
+
+    .font-display-score {
+      font-family: 'Anton', sans-serif;
+      font-size: 96px;
+      line-height: 100px;
+    }
+
+    .pressable-btn {
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.2);
+      transition: all 0.1s ease;
+    }
+
+    .pressable-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.2);
+    }
+
+    .turf-gradient {
+      background: linear-gradient(180deg, #28c76f 0%, #006d38 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .turf-line {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .score-card {
+      box-shadow: 6px 6px 0px 0px rgba(0,0,0,0.15);
+    }
+
+    /* คลาสเพิ่มเอฟเฟกต์เด้งตอนคะแนนเปลี่ยน */
+    .scale-active {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+
+<header class="bg-surface dark:bg-inverse-surface border-b-4 border-outline-variant shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-margin-mobile py-4">
+    <div class="flex items-center gap-2 transition-colors hover:bg-surface-container-high p-2 rounded-lg cursor-pointer">
+      <span class="material-symbols-outlined text-primary dark:text-primary-fixed">sports_soccer</span>
+    </div>
+    <h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">กีฬาสีโรงเรียนห้องสอนศึกษา(กลุ่ม1ห้อง5/1)</h1>
+    <div class="flex items-center gap-2 transition-colors hover:bg-surface-container-high p-2 rounded-lg cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+      <span class="material-symbols-outlined text-primary dark:text-primary-fixed">share</span>
+    </div>
+  </div>
+</header>
+
+<main class="flex-grow flex flex-col items-center justify-center p-margin-mobile space-y-stack-lg relative pb-32">
+  <!-- Live Status Chip -->
+  <div class="absolute top-6 left-1/2 -translate-x-1/2 z-10">
+    <span class="bg-tertiary text-on-tertiary font-label-caps text-label-caps px-4 py-2 rounded-full uppercase tracking-widest animate-pulse border-2 border-white shadow-lg">LIVE</span>
+  </div>
+  
+  <!-- Stadium Field Container -->
+  <div class="w-full max-w-md turf-gradient rounded-3xl border-4 border-primary p-6 score-card relative my-8">
+    <!-- Stadium Visuals -->
+    <div class="turf-line h-1 w-full top-1/2 -translate-y-1/2"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-4 border-white opacity-20 rounded-full"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full"></div>
+    
+    <div class="relative z-10 flex flex-col gap-10">
+      <!-- Team Red Section -->
+      <div class="flex flex-col items-center gap-4">
+        <div class="flex flex-col items-center bg-white/10 backdrop-blur-md rounded-2xl p-4 w-full border border-white/20">
+          <span class="font-label-caps text-label-caps text-white uppercase opacity-80 mb-1">Red Tigers</span>
+          <div class="flex items-center justify-center gap-8">
+            <button class="pressable-btn w-16 h-16 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center border-4 border-on-tertiary-container" id="minus-red">
+              <span class="material-symbols-outlined font-bold text-3xl">remove</span>
+            </button>
+            <span class="font-display-score text-display-score text-white drop-shadow-lg transition-transform duration-150 inline-block" id="score-red">12</span>
+            <button class="pressable-btn w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center border-4 border-on-secondary-container" id="plus-red">
+              <span class="material-symbols-outlined font-bold text-3xl">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Match Info -->
+      <div class="text-center">
+        <div class="bg-surface-container-highest/90 backdrop-blur inline-block px-6 py-1 rounded-full border-2 border-outline-variant">
+          <span class="font-label-caps text-label-caps text-on-surface">Second Half • 34:12</span>
+        </div>
+      </div>
+      
+      <!-- Team Blue Section -->
+      <div class="flex flex-col items-center gap-4">
+        <div class="flex flex-col items-center bg-white/10 backdrop-blur-md rounded-2xl p-4 w-full border border-white/20">
+          <span class="font-label-caps text-label-caps text-white uppercase opacity-80 mb-1">Blue Hawks</span>
+          <div class="flex items-center justify-center gap-8">
+            <button class="pressable-btn w-16 h-16 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center border-4 border-on-tertiary-container" id="minus-blue">
+              <span class="material-symbols-outlined font-bold text-3xl">remove</span>
+            </button>
+            <span class="font-display-score text-display-score text-white drop-shadow-lg transition-transform duration-150 inline-block" id="score-blue">08</span>
+            <button class="pressable-btn w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center border-4 border-on-secondary-container" id="plus-blue">
+              <span class="material-symbols-outlined font-bold text-3xl">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Venue/Map Visual -->
+  <div class="w-full max-w-md bg-surface-container rounded-2xl p-4 border-2 border-outline-variant flex items-center gap-4">
+    <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 border-white shadow-sm">
+      <img class="w-full h-full object-cover" alt="Football stadium" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBx23_uKWtS286pK03MBFJH-x0a-cvc3DGzmws8o2c61CCOuiAC4n9DFPZIudpokw9QT1qnab7qnhE016YMftRUntrWHRBejmC23fML-d5xKTtp0P10FmBwcy-PGB24TvyYhKiI-LmqKWpDdpyiuq9WJ_RJ6qEKOAXxeQe-aPRzBXe3R_azHLzOXQBWIhFfuMn_aOTY8biX__ApgMnI1Kzj3aGQpSKCaSH-MLpeWxbgKiLz6oOD05joX5fTJnoSuf6l0g">
+    </div>
+    <div class="flex flex-col">
+      <span class="font-headline-md text-body-lg text-primary">สนามหลัง</span>
+      <span class="font-body-md text-on-surface-variant">โรงเรียนห้องสอนศึกษา</span>
+    </div>
+    <div class="ml-auto">
+      <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container border-2 border-on-primary-container/20">
+        <span class="material-symbols-outlined">map</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-inverse-surface border-t-4 border-outline-variant shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-50">
+  <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.2)] active:scale-90 active:translate-y-1 transition-all duration-150" href="#">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+    <span class="font-label-caps text-label-caps mt-1">Home</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-dim p-2 hover:bg-surface-bright transition-all active:scale-90 active:translate-y-1 duration-150" href="#">
+    <span class="material-symbols-outlined">leaderboard</span>
+    <span class="font-label-caps text-label-caps mt-1">Leaderboard</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-dim p-2 hover:bg-surface-bright transition-all active:scale-90 active:translate-y-1 duration-150" href="#">
+    <span class="material-symbols-outlined">history</span>
+    <span class="font-label-caps text-label-caps mt-1">History</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-dim p-2 hover:bg-surface-bright transition-all active:scale-90 active:translate-y-1 duration-150" href="#">
+    <span class="material-symbols-outlined">settings</span>
+    <span class="font-label-caps text-label-caps mt-1">Settings</span>
+  </a>
+</nav>
+
+<script>
+  // ออบเจ็กต์สำหรับจัดเก็บค่าและอิลิเมนต์ของคะแนนแต่ละทีม
+  const teams = {
+    red: { 
+      el: document.getElementById('score-red'), 
+      val: 12 
+    },
+    blue: { 
+      el: document.getElementById('score-blue'), 
+      val: 8 
+    }
+  };
+
+  /**
+   * ฟังก์ชันหลักในการอัปเดตและแสดงผลคะแนน
+   * @param {string} team - ระบุชื่อทีม ('red' หรือ 'blue')
+   * @param {number} delta - ค่าคะแนนที่เปลี่ยนแปลง (+1 หรือ -1)
+   */
+  function updateScore(team, delta) {
+    // ดึงค่าคะแนนปัจจุบันมาคำนวณ โดยใช้ Math.max ป้องกันไม่ให้คะแนนต่ำกว่า 0
+    teams[team].val = Math.max(0, teams[team].val + delta);
+    
+    // นำคะแนนไปแสดงผล พร้อมเติมเลข 0 นำหน้าให้เป็น 2 หลักเสมอตลอดเวลา เช่น 01, 09, 12
+    teams[team].el.innerText = teams[team].val.toString().padStart(2, '0');
+    
+    // เพิ่มคลาสทำเอฟเฟกต์ขยายตัวตัวเลข (Visual Feedback)
+    teams[team].el.classList.add('scale-active');
+    setTimeout(() => {
+      teams[team].el.classList.remove('scale-active');
+    }, 150);
+  }
+
+  // ผูกเหตุการณ์คลิก (Event Listeners) เข้ากับปุ่มบวกลบของทั้งสองฝั่ง
+  document.getElementById('plus-red').addEventListener('click', () => updateScore('red', 1));
+  document.getElementById('minus-red').addEventListener('click', () => updateScore('red', -1));
+
+  document.getElementById('plus-blue').addEventListener('click', () => updateScore('blue', 1));
+  document.getElementById('minus-blue').addEventListener('click', () => updateScore('blue', -1));
+</script>
+
+</body>
+</html>
